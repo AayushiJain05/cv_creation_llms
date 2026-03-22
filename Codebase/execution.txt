@@ -1,0 +1,68 @@
+============================================================
+ CV Creation using LLMs — Execution Instructions
+============================================================
+
+1. PREREQUISITES
+   - Python 3.10 or higher
+   - Ollama installed (https://ollama.com)
+
+2. INSTALL PYTHON (if not already installed)
+   # Verify Python version
+   python3 --version
+
+   # If not installed, install via Homebrew (macOS):
+   brew install python@3.12
+
+   # Or download from https://www.python.org/downloads/
+
+3. INSTALL OLLAMA & PULL MODEL
+   # Download and install Ollama from https://ollama.com
+   # Then pull the required LLM model:
+   ollama pull gemma3:1b
+
+   # (Optional) Pull alternative model
+   ollama pull llama2
+
+4. CREATE & ACTIVATE VIRTUAL ENVIRONMENT
+   # Navigate to the project directory
+   cd ~/Downloads/Capstone_Project-CS\[01\]/Codebase
+
+   # Create virtual environment
+   python3 -m venv venv
+
+   # Activate it (macOS/Linux)
+   source venv/bin/activate
+
+5. INSTALL DEPENDENCIES
+   pip install -r requirements.txt
+
+   # The following packages will be installed:
+   #   streamlit, langchain-ollama, langchain-core,
+   #   python-dotenv, pdfplumber, python-docx, fpdf, requests
+
+6. START OLLAMA SERVER
+   # In a separate terminal, run:
+   ollama serve
+
+   # (If Ollama is already running as a background service
+   #  on macOS, you can skip this step.)
+
+7. RUN THE APPLICATION
+   streamlit run main.py
+
+   # App will open in your browser at http://localhost:8501
+
+8. OPTIONAL: ENVIRONMENT VARIABLES
+   # Create a .env file in the Codebase/ folder to customize:
+   #
+   #   OLLAMA_BASE_URL=http://localhost:11434
+   #   LLM_MODEL=gemma3:1b
+   #   LLM_TEMPERATURE=0.3
+   #   LLM_MAX_TOKENS=4096
+
+9. USAGE FLOW
+   Step 1: Upload or paste your resume → LLM extracts data
+   Step 2: Paste a target job description → LLM parses it
+   Step 3: Generate a tailored, ATS-optimized resume
+   Step 4: Review, edit, and refine with LLM feedback
+   Step 5: Download your CV as DOCX or PDF

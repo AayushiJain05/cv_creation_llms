@@ -1,0 +1,8 @@
+streamlit
+langchain-ollama
+langchain-core
+python-dotenv
+pdfplumber
+python-docx
+fpdf
+requests
